@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debjeet Roy — Product & Data Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1420;
+    --bg-elevated: #131B2B;
+    --bg-card: #161F31;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.16);
+    --text: #E7EAF0;
+    --text-muted: #8C97AC;
+    --text-dim: #5C6781;
+    --signal: #00FF9D;
+    --signal-dim: rgba(0,255,157,0.12);
+    --signal-line: rgba(0,255,157,0.35);
+    --serif: 'Source Serif 4', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+
+  /* ===== Nav ===== */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6%;
+    background:rgba(14,20,32,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:0.5px solid var(--line);
+  }
+  .nav-logo{
+    font-family:var(--mono); font-size:14px; color:var(--signal);
+    letter-spacing:0.05em;
+  }
+  .nav-links{ display:flex; gap:32px; font-family:var(--mono); font-size:13px; }
+  .nav-links a{ color:var(--text-muted); transition:color 0.2s; letter-spacing:0.03em; }
+  .nav-links a:hover{ color:var(--signal); }
+  .nav-links .num{ color:var(--text-dim); margin-right:6px; }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6%;
+    position:relative;
+    border-bottom:0.5px solid var(--line);
+  }
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--signal);
+    letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 0 var(--signal-line);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(0,255,157,0.5); }
+    70%{ box-shadow:0 0 0 8px rgba(0,255,157,0); }
+    100%{ box-shadow:0 0 0 0 rgba(0,255,157,0); }
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:500;
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    line-height:1.05; letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .hero h1 .accent{ color:var(--signal); font-style:italic; }
+  .hero-sub{
+    margin-top:28px; max-width:640px;
+    font-size:clamp(1rem, 1.6vw, 1.2rem);
+    color:var(--text-muted);
+  }
+  .hero-meta{
+    margin-top:48px; display:flex; gap:40px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .hero-meta strong{ color:var(--text); font-weight:500; display:block; font-size:15px; margin-bottom:4px; }
+
+  /* ===== Ticker ===== */
+  .ticker-wrap{
+    border-top:0.5px solid var(--line);
+    overflow:hidden;
+    background:var(--bg-elevated);
+    white-space:nowrap;
+  }
+  .ticker{
+    display:inline-flex;
+    animation:scroll 38s linear infinite;
+    font-family:var(--mono); font-size:13px;
+    padding:14px 0;
+  }
+  .ticker:hover{ animation-play-state:paused; }
+  .ticker span{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:0 28px; color:var(--text-muted);
+    border-right:0.5px solid var(--line);
+  }
+  .ticker span::before{ content:'▸'; color:var(--signal); font-size:11px; }
+  @keyframes scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ===== Section shell ===== */
+  section{ padding:120px 6%; border-bottom:0.5px solid var(--line); }
+  .section-head{ margin-bottom:64px; }
+  .section-tag{
+    font-family:var(--mono); font-size:12px; color:var(--signal);
+    letter-spacing:0.2em; text-transform:uppercase; margin-bottom:16px;
+  }
+  .section-title{
+    font-family:var(--serif); font-weight:500;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid; grid-template-columns:1.2fr 1fr; gap:80px;
+  }
+  .about-body p{ color:var(--text-muted); font-size:1.05rem; margin-bottom:20px; max-width:60ch; }
+  .about-body strong{ color:var(--text); font-weight:500; }
+  .skill-panel{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:0.5px solid var(--line); }
+  .skill-row{
+    background:var(--bg-card); padding:18px 22px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:13px;
+  }
+  .skill-row .label{ color:var(--text); }
+  .skill-row .bar{
+    width:120px; height:4px; background:var(--line); position:relative; flex-shrink:0;
+  }
+  .skill-row .bar::after{
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    width:var(--w); background:var(--signal);
+  }
+  .skill-row .barwrap{ display:flex; align-items:center; gap:14px; }
+
+  /* ===== Experience timeline ===== */
+  .timeline{ position:relative; }
+  .tl-item{
+    display:grid; grid-template-columns:160px 1fr; gap:48px;
+    padding:36px 0; border-top:0.5px solid var(--line);
+    position:relative;
+  }
+  .tl-item:first-child{ border-top:0.5px solid var(--line); }
+  .tl-date{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    padding-top:4px;
+  }
+  .tl-date .now{ color:var(--signal); }
+  .tl-role{ font-family:var(--serif); font-size:1.5rem; font-weight:500; margin-bottom:6px; }
+  .tl-company{ font-family:var(--mono); font-size:13px; color:var(--signal); margin-bottom:14px; letter-spacing:0.03em; }
+  .tl-desc{ color:var(--text-muted); max-width:62ch; font-size:0.98rem; }
+  .tl-desc + .tl-desc{ margin-top:10px; }
+
+  /* ===== Stats strip ===== */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:0.5px solid var(--line); margin-bottom:80px;
+  }
+  .stat{ background:var(--bg-card); padding:32px 28px; }
+  .stat .num{ font-family:var(--mono); font-size:2.2rem; color:var(--signal); font-weight:500; }
+  .stat .lbl{ font-size:13px; color:var(--text-muted); margin-top:8px; }
+
+  /* ===== Education / Certs ===== */
+  .ed-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  .ed-block h3{ font-family:var(--mono); font-size:12px; color:var(--text-dim); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px; }
+  .ed-entry{ padding:18px 0; border-top:0.5px solid var(--line); }
+  .ed-entry:last-child{ border-bottom:0.5px solid var(--line); }
+  .ed-entry .deg{ font-size:1.05rem; font-weight:500; }
+  .ed-entry .sch{ color:var(--text-muted); font-size:0.92rem; margin-top:4px; }
+  .ed-entry .yr{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:6px; }
+  .cert-list{ list-style:none; display:flex; flex-direction:column; gap:1px; }
+  .cert-list li{
+    padding:14px 18px; background:var(--bg-card); border:0.5px solid var(--line);
+    margin-top:-1px; font-size:0.92rem; display:flex; align-items:center; gap:12px;
+  }
+  .cert-list li::before{ content:''; width:6px; height:6px; background:var(--signal); flex-shrink:0; }
+
+  /* ===== Languages ===== */
+  .lang-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .lang-chip{
+    font-family:var(--mono); font-size:12px; color:var(--text-muted);
+    border:0.5px solid var(--line-strong); padding:8px 16px;
+    letter-spacing:0.05em;
+  }
+
+  /* ===== Contact / footer ===== */
+  .contact{ text-align:center; padding:140px 6%; }
+  .contact .section-title{ font-size:clamp(2.2rem, 6vw, 3.6rem); margin-bottom:28px; }
+  .contact p{ color:var(--text-muted); max-width:50ch; margin:0 auto 40px; }
+  .cta{
+    display:inline-flex; align-items:center; gap:12px;
+    font-family:var(--mono); font-size:14px; color:var(--signal);
+    border:0.5px solid var(--signal-line); padding:16px 32px;
+    transition:background 0.2s;
+  }
+  .cta:hover{ background:var(--signal-dim); }
+  footer{
+    padding:32px 6%; display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+
+  /* ===== Reveal animation ===== */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker{ animation:none; }
+    .dot{ animation:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  @media (max-width: 880px){
+    .about-grid, .ed-grid{ grid-template-columns:1fr; gap:48px; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .tl-item{ grid-template-columns:1fr; gap:12px; }
+    .nav-links{ gap:18px; }
+    .nav-links a span.label{ display:none; }
+    section{ padding:80px 6%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">D.ROY // PRODUCT</div>
+  <div class="nav-links">
+    <a href="#about"><span class="num">01</span><span class="label">about</span></a>
+    <a href="#experience"><span class="num">02</span><span class="label">experience</span></a>
+    <a href="#education"><span class="num">03</span><span class="label">education</span></a>
+    <a href="#contact"><span class="num">04</span><span class="label">contact</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>Live in London — open to new roles</div>
+  <h1>Debjeet Roy<br>builds <span class="accent">data &amp; AI</span> platform products.</h1>
+  <p class="hero-sub">
+    19+ years leading product, data and transformation across sports betting, media,
+    retail and financial services — turning real-time data into platforms people bet on, literally.
+  </p>
+  <div class="hero-meta">
+    <div><strong>Sportradar</strong>Senior Product Manager, 2022–present</div>
+    <div><strong>19+ years</strong>global product &amp; consulting experience</div>
+    <div><strong>London, UK</strong>open to product &amp; data leadership roles</div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div class="section-tag">01 / About</div>
+    <h2 class="section-title">Where product, data and AI meet</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>
+        I'm a product, data and consulting leader with <strong>19+ years of global experience</strong>
+        building data-driven, AI-enabled platform products and leading large-scale digital
+        transformation programmes across sports tech, sports betting, media, retail,
+        investment banking and financial services.
+      </p>
+      <p>
+        My career sits at the intersection of <strong>product strategy, data platforms and AI</strong> —
+        and I thrive where technology, data and business outcomes need to work together. I care about
+        building products that are technically excellent, commercially meaningful and customer-centric.
+      </p>
+      <p>
+        What I bring: product strategy and roadmapping from zero-to-one through large-scale platform
+        modernisation; data and AI products spanning real-time pipelines, ML integration, observability
+        and API products; agile delivery across Scrum and SAFe; and executive stakeholder management
+        across B2B, B2C and B2E environments.
+      </p>
+    </div>
+    <div class="skill-panel reveal">
+      <div class="skill-row"><span class="label">Product strategy &amp; roadmapping</span><div class="barwrap"><div class="bar" style="--w:95%"></div></div></div>
+      <div class="skill-row"><span class="label">Data &amp; AI platform products</span><div class="barwrap"><div class="bar" style="--w:92%"></div></div></div>
+      <div class="skill-row"><span class="label">Agile delivery (Scrum / SAFe)</span><div class="barwrap"><div class="bar" style="--w:90%"></div></div></div>
+      <div class="skill-row"><span class="label">B2B / B2C / B2E stakeholder mgmt</span><div class="barwrap"><div class="bar" style="--w:94%"></div></div></div>
+      <div class="skill-row"><span class="label">RFP creation</span><div class="barwrap"><div class="bar" style="--w:85%"></div></div></div>
+      <div class="skill-row"><span class="label">Business process transformation</span><div class="barwrap"><div class="bar" style="--w:96%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="section-tag">02 / Experience</div>
+    <h2 class="section-title">Career timeline</h2>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num">19+</div><div class="lbl">Years of experience</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl">Organisations</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Industry sectors</div></div>
+    <div class="stat"><div class="num">10+</div><div class="lbl">Global enterprise clients</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-date">Jul 2022 — <span class="now">present</span></div>
+      <div>
+        <div class="tl-role">Senior Product Manager</div>
+        <div class="tl-company">Sportradar · Greater London</div>
+        <p class="tl-desc">Defining and owning the end-to-end product strategy for real-time pre-match odds data products, powering global B2B sports betting platforms with high-volume, low-latency data distribution and advanced analytics capabilities.</p>
+        <p class="tl-desc">Built and scaled data products across sports — driving increased customer adoption and commercial growth through structured, high-quality sports data APIs.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Jul 2017 — Jul 2022</div>
+      <div>
+        <div class="tl-role">Senior Business Manager</div>
+        <div class="tl-company">HCL Technologies · Greater London</div>
+        <p class="tl-desc">Led enterprise-scale product and business architecture transformation programmes across media, retail, travel and service sectors — delivering modernised digital platforms, operating model redesigns and scalable B2B/B2C/B2E product ecosystems for globally recognised clients.</p>
+        <p class="tl-desc">Owned end-to-end product strategy, roadmap development, backlog prioritisation and agile delivery governance — acting as the key interface between business, engineering and architecture teams.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Jul 2016 — Jun 2017</div>
+      <div>
+        <div class="tl-role">Product Owner</div>
+        <div class="tl-company">Capgemini · Germany</div>
+        <p class="tl-desc">Implementation of event management services (Pega PRPC) for B2C clients — agile delivery, leading business sessions, user story and BRD creation, data integration stories, functional testing and application demos.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Jun 2015 — Jun 2016</div>
+      <div>
+        <div class="tl-role">Lead Business Architect</div>
+        <div class="tl-company">Capgemini · Roche Pharma, Kolkata Area</div>
+        <p class="tl-desc">Led enterprise digital transformation and BPM presales programmes, combining product ownership, business architecture, requirements management and consulting delivery across global clients.</p>
+        <p class="tl-desc">Delivered agile and waterfall consulting programmes across B2B and B2E environments and led BPM presales engagements, including business cases, capability assessments and solution architectures.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">May 2014 — May 2015</div>
+      <div>
+        <div class="tl-role">Senior BPM Quality Assurance Controller</div>
+        <div class="tl-company">Capgemini · European Commission – DG TAXUD</div>
+        <p class="tl-desc">Services quality assurance and control of BPM, process governance and project management support to existing and new projects.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Nov 2013 — Apr 2014</div>
+      <div>
+        <div class="tl-role">Senior BPM Consultant</div>
+        <div class="tl-company">Capgemini · Statoil &amp; manufacturing accounts</div>
+        <p class="tl-desc">BPM offerings and solutioning, business analysis, project management, presales, business architecture, process documentation and modelling for manufacturing accounts.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">May 2012 — Oct 2013</div>
+      <div>
+        <div class="tl-role">Business Consultant</div>
+        <div class="tl-company">HCL Technologies · Bangalore | Auckland</div>
+        <p class="tl-desc">Led enterprise transformation initiatives focused on operating models, process optimisation and governance for banking and enterprise clients, including Fonterra New Zealand, State Street Global Markets and Maersk.</p>
+        <p class="tl-desc">Designed AS-IS / TO-BE processes, capability maps and business transformation frameworks to improve operational efficiency and scalability.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">May 2008 — Apr 2012</div>
+      <div>
+        <div class="tl-role">BPM Consultant</div>
+        <div class="tl-company">DXC Technology · Gurgaon, India</div>
+        <p class="tl-desc">Delivered business process transformation and workflow optimisation for European banking and financial services clients including Deutsche Bank, Citi Bank and Sparda Bank.</p>
+        <p class="tl-desc">Led process discovery, AS-IS / TO-BE modelling and operational improvement programmes to enhance efficiency, controls and regulatory compliance.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">May 2006 — May 2008</div>
+      <div>
+        <div class="tl-role">Analyst</div>
+        <div class="tl-company">Fidelity Investments · Gurugram</div>
+        <p class="tl-desc">Supported fund accounting, reconciliations and trade lifecycle operations within regulated investment management environments, with a focus on data integrity and operational efficiency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head reveal">
+    <div class="section-tag">03 / Education &amp; credentials</div>
+    <h2 class="section-title">Foundations</h2>
+  </div>
+  <div class="ed-grid">
+    <div class="ed-block reveal">
+      <h3>Education</h3>
+      <div class="ed-entry">
+        <div class="deg">Master of Business Administration (MBA)</div>
+        <div class="sch">NIILM — Finance &amp; Marketing</div>
+        <div class="yr">2004 — 2006</div>
+      </div>
+      <div class="ed-entry">
+        <div class="deg">Bachelor in Commerce (Honours)</div>
+        <div class="sch">Assam University — Accountancy</div>
+        <div class="yr">2001 — 2004</div>
+      </div>
+    </div>
+    <div class="ed-block reveal">
+      <h3>Certifications</h3>
+      <ul class="cert-list">
+        <li>Advanced MS Excel</li>
+        <li>RPA: UiPath — Business Analyst Certification</li>
+        <li>NCFM Certification in Financial Markets</li>
+        <li>Lean Six Sigma</li>
+        <li>Retail Banking — Basics</li>
+      </ul>
+      <h3 style="margin-top:36px;">Languages</h3>
+      <div class="lang-row">
+        <span class="lang-chip">English — native/bilingual</span>
+        <span class="lang-chip">Hindi — native/bilingual</span>
+        <span class="lang-chip">Bengali — native/bilingual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="contact reveal">
+    <div class="section-tag" style="justify-content:center; display:flex;">04 / Contact</div>
+    <h2 class="section-title">Let's talk product, data &amp; AI.</h2>
+    <p>Open to senior product and data leadership roles at companies building real-time, data-driven and AI-enabled platforms.</p>
+    <a class="cta" href="mailto:debjeet.roy@gmail.com">debjeet.roy@gmail.com →</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Debjeet Roy</div>
+  <div><a href="https://www.linkedin.com/in/roydebjeet" target="_blank" rel="noopener">linkedin.com/in/roydebjeet</a></div>
+</footer>
+
+<script>
+  const tags = [
+    "product strategy", "data platforms", "AI / ML integration", "real-time pipelines",
+    "sports betting data", "B2B APIs", "agile / SAFe delivery", "stakeholder management",
+    "platform modernisation", "RFP creation", "target operating models", "business architecture"
+  ];
+  const ticker = document.getElementById('ticker');
+  const loopContent = [...tags, ...tags].map(t => `<span>${t}</span>`).join('');
+  ticker.innerHTML = loopContent;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
